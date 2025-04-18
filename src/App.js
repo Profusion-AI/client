@@ -215,7 +215,16 @@ function App() {
 
 
     try {
+      console.log('Protocol:', window.location.protocol);
+      console.log('Navigator object:', !!navigator);
+      console.log('MediaDevices object:', !!navigator.mediaDevices);
+      console.log('getUserMedia function:', !!navigator.mediaDevices?.getUserMedia);
       console.log('Requesting microphone access...');
+      
+      if (!navigator.mediaDevices) {
+        throw new Error('MediaDevices API not available in this browser or context');
+      }
+      
       mediaStreamRef.current = await navigator.mediaDevices.getUserMedia({ audio: true });
       console.log('Microphone access granted.');
 

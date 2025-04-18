@@ -39,6 +39,15 @@ export async function connectToOpenAIRealtime({
     };
 
     // 5. Capture mic audio and add track
+    console.log('WebRTC - Protocol:', window.location.protocol);
+    console.log('WebRTC - Navigator object:', !!navigator);
+    console.log('WebRTC - MediaDevices object:', !!navigator.mediaDevices);
+    console.log('WebRTC - getUserMedia function:', !!navigator.mediaDevices?.getUserMedia);
+    
+    if (!navigator.mediaDevices) {
+      throw new Error('MediaDevices API not available in this browser or context');
+    }
+    
     const mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     for (const track of mediaStream.getTracks()) {
       pc.addTrack(track, mediaStream);
